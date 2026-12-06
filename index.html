@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Slide Lab — 映えるAIスライドのモデル＆Skills比較ラボ（全40枚ライブ比較）</title>
+  <meta
+    name="description"
+    content="映える資料をAIに作らせるにはどのモデルとSkillsを使えばよい？Claude Opus/Sonnet 5.5・GPT-6.2 Astra・Gemini 4・NotebookLM × guizang-ppt-skill・frontend-slides・社内禁止ルールSKILL.md・Slidevの計8デッキ・40枚の実際のスライドを並べて同期比較できるWebサイト。"
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="AI Slide Lab — 映えるAIスライドのモデル＆Skills比較ラボ" />
+  <meta
+    property="og:description"
+    content="同じお題で作った8種類のAIスライド（計40枚）をSide-by-Sideで並べて見比べ。X-Rayデザイン診断・モデル比較表・おすすめ診断・SKILL.mdジェネレーター搭載。"
+  />
+  <meta name="theme-color" content="#f6f4ee" />
+
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&family=Shippori+Mincho:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./css/styles.css" />
+  <link rel="stylesheet" href="./css/slides.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">メインコンテンツへ移動</a>
+
+  <!-- ======================================================================
+       HEADER
+       ====================================================================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="AI Slide Lab トップ">
+        <img src="./favicon.svg" alt="" class="brand-mark" width="32" height="32" />
+        <span class="brand-text">
+          <span class="brand-name">AI Slide Lab</span>
+          <span class="brand-sub">MODELS × SKILLS BENCHMARK</span>
+        </span>
+      </a>
+
+      <nav class="header-nav" aria-label="主要セクション">
+        <a href="#compare-studio" class="nav-link">並べて比較</a>
+        <a href="#gallery" class="nav-link">全8デッキ一覧</a>
+        <a href="#models-skills" class="nav-link">モデル ＆ Skills</a>
+        <a href="#tools" class="nav-link">最適診断 ＆ SKILL作成</a>
+      </nav>
+
+      <div class="header-actions">
+        <a
+          href="#visitor-counter-card"
+          class="header-visitor-pill"
+          id="header-visitor-pill"
+          title="累計来客数（クリックで詳細）"
+        >
+          <span class="live-dot" id="header-live-dot" aria-hidden="true"></span>
+          <span class="header-visitor-label">来客</span>
+          <span class="header-visitor-count" id="header-visitor-count">—</span>
+        </a>
+
+        <a
+          href="https://hisator-notebook.com/"
+          id="header-hisator-pr"
+          class="header-pr-pill"
+          target="_blank"
+          rel="sponsored noopener noreferrer"
+          title="PR・広告：HisatorNotebook — マップ・ノート・動画・3大AIを1つに"
+        >
+          <img
+            src="./assets/hisator-logo.png"
+            alt="HisatorNotebook"
+            width="20"
+            height="20"
+            decoding="async"
+          />
+          <span class="header-pr-tag">PR</span>
+          <span class="header-pr-name">HisatorNotebook</span>
+        </a>
+
+        <button
+          type="button"
+          id="theme-toggle"
+          class="icon-btn"
+          aria-label="ダークモード／ライトモード切替"
+          title="テーマ切替"
+        >
+          <svg
+            id="theme-icon-moon"
+            width="17"
+            height="17"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <svg
+            id="theme-icon-sun"
+            width="17"
+            height="17"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+            hidden
+          >
+            <circle cx="12" cy="12" r="5" />
+            <line x1="12" y1="1" x2="12" y2="3" />
+            <line x1="12" y1="21" x2="12" y2="23" />
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+            <line x1="1" y1="12" x2="3" y2="12" />
+            <line x1="21" y1="12" x2="23" y2="12" />
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          id="mobile-menu-btn"
+          class="icon-btn mobile-menu-btn"
+          aria-label="メニューを開く"
+          aria-expanded="false"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="7" x2="21" y2="7" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="17" x2="21" y2="17" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobile-nav">
+      <div class="mobile-nav-links">
+        <a href="#compare-studio">並べて比較スタジオ</a>
+        <a href="#gallery">全8デッキ（40枚）</a>
+        <a href="#models-skills">モデル ＆ Skills表</a>
+        <a href="#tools">診断 ＆ SKILL作成</a>
+        <a href="#visitor-counter-card">来客数カウンター</a>
+        <a
+          href="https://hisator-notebook.com/"
+          target="_blank"
+          rel="sponsored noopener noreferrer"
+          style="grid-column: 1 / -1;"
+        >
+          PR：HisatorNotebook 公式サイト ↗
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- ====================================================================
+         HERO: EDITORIAL OPENING + BENCHMARK BRIEF + LIVE ODOMETER
+         ==================================================================== -->
+    <section class="hero" id="top">
+      <div class="container">
+        <div class="hero-top-row">
+          <div class="hero-kicker">
+            <span class="hero-kicker-accent">2026.12 EDITION</span>
+            <span>/</span>
+            <span>8 MODELS × SKILLS · 40 LIVE SLIDES</span>
+          </div>
+
+          <div class="hero-odometer-bar" aria-label="累計来客数カウンター">
+            <span class="live-dot" id="hero-live-dot" aria-hidden="true"></span>
+            <span>累計来客数</span>
+            <span class="odometer-digits" id="hero-visitor-odometer">—</span>
+            <span class="hero-today-badge" id="hero-visitor-today">本日 — 名</span>
+          </div>
+        </div>
+
+        <div class="hero-grid">
+          <div>
+            <h1 class="hero-title">
+              <em>映えるAIスライド</em>は、<br />モデル×Skillsの掛け算で決まる。
+            </h1>
+            <p class="hero-lead">
+              「AIに作らせると毎回青いカードだらけになる…」を終わらせる実践比較ラボ。
+              まったく同じ5枚の事業データをもとに、<strong>素のプロンプト</strong>から
+              <strong>guizang-ppt-skill（雑誌風・スイス風）</strong>、<strong>frontend-slides</strong>、
+              <strong>社内禁止ルールSKILL.md</strong>、<strong>GPT-6.2 Astra</strong>、
+              <strong>Gemini 4 / NotebookLM</strong>、<strong>Slidev</strong>まで全8デッキ・40枚を実際の16:9スライドで並べて見比べられます。
+            </p>
+            <div class="hero-cta-row">
+              <a href="#compare-studio" class="btn btn-primary">比較スタジオで見比べる ↓</a>
+              <a href="#tools" class="btn btn-secondary">最適なモデル × Skillを診断する</a>
+              <a href="#models-skills" class="btn btn-ghost">2026年12月モデル比較表</a>
+            </div>
+          </div>
+
+          <aside class="hero-brief-box" aria-label="全デッキ共通のベンチマークお題">
+            <div class="hero-brief-head">
+              <span class="hero-brief-label">UNIFIED BENCHMARK BRIEF</span>
+              <span class="hero-brief-meta">全8デッキ同一データ</span>
+            </div>
+            <p class="hero-brief-title">お題：『Synapse Flow』Q4成長レビュー ＆ 2027年戦略</p>
+            <ul class="hero-brief-facts">
+              <li><span class="slide-num-tag">S1</span><span>表紙：ARR 14.8億円を達成、2027年は定着軸で24億円へ</span></li>
+              <li><span class="slide-num-tag">S2</span><span>業績：Q1 6.8→Q4 14.8億（+164%）、1,240社、NRR 128%、解約1.1%</span></li>
+              <li><span class="slide-num-tag">S3</span><span>課題：定着まで平均42日（ツール分断48%・品質属人化31%・承認21%）</span></li>
+              <li><span class="slide-num-tag">S4</span><span>戦略：オンボ自動化・業種別AIスキル・ENT監査パック（Q1〜Q4）</span></li>
+              <li><span class="slide-num-tag">S5</span><span>ROI：投資1.8億 → 増分ARR +9.2億（ROI 5.1× / 回収4.6ヶ月）＆決議3点</span></li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 1: SIDE-BY-SIDE LIVE COMPARISON STUDIO
+         ==================================================================== -->
+    <section class="section" id="compare-studio" aria-labelledby="studio-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow">01 · SIDE-BY-SIDE COMPARISON STUDIO</p>
+            <h2 class="section-title" id="studio-heading">実際のスライドを2枚並べて、同期めくりで見比べる</h2>
+            <p class="section-desc">
+              左右のプルダウンで任意のモデル×Skillを切り替えられます。<strong>「X-Ray デザイン診断」</strong>をONにすると、なぜ片方がAIっぽく見え、もう片方がプロ品質に見えるのかをスライド上のピン注釈で確認できます。
+            </p>
+          </div>
+        </div>
+
+        <div class="preset-bar" id="preset-bar" aria-label="おすすめ比較プリセット"></div>
+
+        <div class="studio-toolbar">
+          <div class="slide-pager-group" id="studio-slide-tabs" role="tablist" aria-label="比較スライド選択"></div>
+          <div class="studio-toggles">
+            <button type="button" class="toggle-chip" id="toggle-sync-btn" aria-pressed="true">
+              同期めくり: ON
+            </button>
+            <button type="button" class="toggle-chip is-xray" id="toggle-xray-btn" aria-pressed="false">
+              X-Ray デザイン診断: OFF
+            </button>
+            <button type="button" class="btn btn-ghost btn-sm" id="swap-decks-btn" title="左右のデッキを入れ替え">
+              ⇄ 左右入替
+            </button>
+          </div>
+        </div>
+
+        <div class="compare-grid">
+          <!-- LEFT PANE -->
+          <div class="compare-pane">
+            <div class="pane-header">
+              <div class="pane-selector-wrap">
+                <span class="pane-side-tag">DECK A</span>
+                <label class="sr-only" for="left-deck-select">左側の比較デッキを選択</label>
+                <select id="left-deck-select" class="pane-select"></select>
+              </div>
+              <div class="pane-controls">
+                <button type="button" class="btn btn-ghost btn-xs" id="left-prev-btn" aria-label="左スライド前へ">←</button>
+                <span class="pane-slide-index" id="left-slide-index">2 / 5</span>
+                <button type="button" class="btn btn-ghost btn-xs" id="left-next-btn" aria-label="左スライド次へ">→</button>
+                <button type="button" class="btn btn-secondary btn-xs" id="left-detail-btn">詳細・SKILL</button>
+                <button type="button" class="btn btn-ghost btn-xs" id="left-fullscreen-btn" title="全画面で再生">全画面</button>
+              </div>
+            </div>
+            <div class="slide-viewport" id="left-slide-viewport" aria-label="左側のスライドプレビュー"></div>
+            <div class="pane-meta" id="left-pane-meta"></div>
+          </div>
+
+          <!-- RIGHT PANE -->
+          <div class="compare-pane">
+            <div class="pane-header">
+              <div class="pane-selector-wrap">
+                <span class="pane-side-tag" style="background:var(--accent-soft);color:var(--accent);">DECK B</span>
+                <label class="sr-only" for="right-deck-select">右側の比較デッキを選択</label>
+                <select id="right-deck-select" class="pane-select"></select>
+              </div>
+              <div class="pane-controls">
+                <button type="button" class="btn btn-ghost btn-xs" id="right-prev-btn" aria-label="右スライド前へ">←</button>
+                <span class="pane-slide-index" id="right-slide-index">2 / 5</span>
+                <button type="button" class="btn btn-ghost btn-xs" id="right-next-btn" aria-label="右スライド次へ">→</button>
+                <button type="button" class="btn btn-secondary btn-xs" id="right-detail-btn">詳細・SKILL</button>
+                <button type="button" class="btn btn-ghost btn-xs" id="right-fullscreen-btn" title="全画面で再生">全画面</button>
+              </div>
+            </div>
+            <div class="slide-viewport" id="right-slide-viewport" aria-label="右側のスライドプレビュー"></div>
+            <div class="pane-meta" id="right-pane-meta"></div>
+          </div>
+        </div>
+
+        <div class="pane-diff-bar">
+          <p class="diff-summary-text" id="studio-diff-text"></p>
+          <a href="#tools" class="btn btn-dark btn-sm">この品質を再現するSKILL.mdを作る →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SPONSOR BANNER 1: HisatorNotebook Feature PR Card
+         ==================================================================== -->
+    <aside class="sponsor-section" aria-label="スポンサー広告：HisatorNotebook">
+      <div class="container">
+        <div class="sponsor-card">
+          <div class="sponsor-logo-col">
+            <img
+              class="sponsor-logo"
+              src="./assets/hisator-logo.png"
+              width="64"
+              height="64"
+              alt="HisatorNotebook アプリアイコン"
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="sponsor-pr-badge">PR · 広告</span>
+          </div>
+
+          <div>
+            <p class="sponsor-eyebrow">ALL-IN-ONE AI WORKSPACE · Windows / Android</p>
+            <h2 class="sponsor-title">AIスライドの骨子づくり・3大AI CLI起動・PPTX編集も、1つのワークスペースで。</h2>
+            <p class="sponsor-desc">
+              <strong>HisatorNotebook</strong> は、階層マインドマップ・自由ノート・PDF直接書き込み・Office（Word/Excel/PPT）編集・広告なし動画学習に加え、<strong>ChatGPT / Gemini / Claude（API）と Claude Code / Codex CLI / Antigravity CLI の統合ランチャー</strong>を1画面に集約。スライド構成の整理からAI生成・最終仕上げまで思考の速度で完結します。
+            </p>
+            <ul class="sponsor-features">
+              <li>マインドマップでスライド構成整理</li>
+              <li>Claude Code / Codex / Antigravity CLI 統合</li>
+              <li>PDF直接書き込み ＆ PPT/Office編集</li>
+              <li>4画面分割 ＆ Windows / Android 対応</li>
+            </ul>
+          </div>
+
+          <div class="sponsor-cta">
+            <a
+              class="btn btn-primary"
+              id="ad-mid-cta"
+              href="https://hisator-notebook.com/"
+              target="_blank"
+              rel="sponsored noopener noreferrer"
+            >
+              HisatorNotebook 公式サイトへ ↗
+            </a>
+            <span class="sponsor-platform-note">Windows 10/11 · Android · 無料で開始OK</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ====================================================================
+         SECTION 2: ALL 8 DECKS LIVE GALLERY
+         ==================================================================== -->
+    <section class="section section-alt" id="gallery" aria-labelledby="gallery-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow">02 · COMPLETE DECK GALLERY</p>
+            <h2 class="section-title" id="gallery-heading">全8スタイル・40枚のスライドギャラリー</h2>
+            <p class="section-desc">
+              用途や納品形式で絞り込み、各カード上で1〜5枚目をめくって確認できます。「プロンプト・SKILLを見る」から実際の導入コマンドとプロンプト全文をそのままコピーできます。
+            </p>
+          </div>
+        </div>
+
+        <div class="filter-row" id="gallery-filters" role="group" aria-label="デッキ用途フィルタ">
+          <button type="button" class="filter-btn is-active" data-cat="all">すべて（8件）</button>
+          <button type="button" class="filter-btn" data-cat="aesthetic">登壇・映え重視</button>
+          <button type="button" class="filter-btn" data-cat="business">経営会議・提案書</button>
+          <button type="button" class="filter-btn" data-cat="pptx">PowerPoint (.pptx) 編集重視</button>
+          <button type="button" class="filter-btn" data-cat="visual">図解・ソース要約</button>
+          <button type="button" class="filter-btn" data-cat="dev">Web・エンジニア登壇</button>
+          <button type="button" class="filter-btn" data-cat="baseline">比較基準（Skillなし）</button>
+        </div>
+
+        <div class="deck-grid" id="deck-gallery-grid"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 3: MODELS MATRIX & SKILLS CATALOG
+         ==================================================================== -->
+    <section class="section" id="models-skills" aria-labelledby="matrix-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow">03 · MODELS &amp; SKILLS GUIDE (2026.12)</p>
+            <h2 class="section-title" id="matrix-heading">どのAIモデルとSkillsを選べばいいのか？徹底比較</h2>
+            <p class="section-desc">
+              2026年12月現在の主力AIモデル（Claude 5.5系・GPT-6.2系・Gemini 4系・NotebookLM）と、実務で定番化したスライド作成Skillsの特性・インストールコマンドを一覧で整理しました。
+            </p>
+          </div>
+          <div class="matrix-tabs" id="matrix-tabs" role="tablist">
+            <button type="button" class="matrix-tab is-active" data-mtab="models">主要AIモデル比較表</button>
+            <button type="button" class="matrix-tab" data-mtab="skills">定番スライドSkills 6選</button>
+          </div>
+        </div>
+
+        <div id="matrix-models-pane">
+          <div class="table-scroll">
+            <table class="comparison-table">
+              <thead>
+                <tr>
+                  <th>モデル / ツール</th>
+                  <th>デザイン映え</th>
+                  <th>構成・論理力</th>
+                  <th>PPTX互換</th>
+                  <th>Skills / エコシステム</th>
+                  <th>最も輝く用途</th>
+                  <th>実例</th>
+                </tr>
+              </thead>
+              <tbody id="models-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="matrix-skills-pane" hidden>
+          <div class="skills-catalog-grid" id="skills-catalog-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 4: DIAGNOSTIC WIZARD & CUSTOM SKILL.MD GENERATOR
+         ==================================================================== -->
+    <section class="section section-alt" id="tools" aria-labelledby="tools-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow">04 · PRACTICAL LAB TOOLS</p>
+            <h2 class="section-title" id="tools-heading">最適な組み合わせ診断 ＆ 脱AIっぽさ SKILL.md ジェネレーター</h2>
+            <p class="section-desc">
+              あなたの用途・納品形式・環境からベストなモデルとSkillを診断し、そのまま Claude Code や claude.ai に導入できるカスタム <code>SKILL.md</code> をその場で作って持ち帰れます。
+            </p>
+          </div>
+        </div>
+
+        <div class="tools-two-col">
+          <!-- WIZARD -->
+          <div class="tool-panel">
+            <h3 class="tool-panel-title">あなたに最適な「モデル × Skill」3問診断</h3>
+            <p class="tool-panel-sub">3つの条件を選ぶだけで、最短で映える組み合わせと最初の一歩を提案します。</p>
+
+            <div class="wiz-group">
+              <span class="wiz-label">Q1. 一番多いスライドの用途は？</span>
+              <div class="wiz-options" id="wiz-purpose"></div>
+            </div>
+
+            <div class="wiz-group">
+              <span class="wiz-label">Q2. 最終的な納品・共有形式の条件は？</span>
+              <div class="wiz-options" id="wiz-format"></div>
+            </div>
+
+            <div class="wiz-group">
+              <span class="wiz-label">Q3. 現在のAI利用環境は？</span>
+              <div class="wiz-options" id="wiz-env"></div>
+            </div>
+
+            <div class="wiz-result" id="wiz-result-box" aria-live="polite"></div>
+          </div>
+
+          <!-- SKILL.MD GENERATOR -->
+          <div class="tool-panel">
+            <h3 class="tool-panel-title">脱AIっぽさ「SKILL.md」即席ジェネレーター</h3>
+            <p class="tool-panel-sub">
+              禁止したい「AI特有の癖」にチェックを入れるだけで、<code>.claude/skills/</code> やカスタム指示にそのまま使える手順書を生成します。
+            </p>
+
+            <div class="gen-select-row">
+              <div class="gen-field">
+                <label for="gen-style-select">ベースデザイン規律</label>
+                <select id="gen-style-select">
+                  <option value="consulting">戦略コンサル・経営会議（白×濃紺×橙1色）</option>
+                  <option value="editorial">雑誌エディトリアル（紙色×明朝×朱赤）</option>
+                  <option value="swiss">スイス・グリッド（角丸ゼロ×1px格子×赤）</option>
+                  <option value="keynote">Webキーノート（カーボン暗色×ティール）</option>
+                </select>
+              </div>
+              <div class="gen-field">
+                <label for="gen-format-select">出力フォーマット</label>
+                <select id="gen-format-select">
+                  <option value="html">単一HTMLスライド（ブラウザ表示・PDF印刷）</option>
+                  <option value="pptx">PowerPoint (.pptx) ネイティブ出力</option>
+                  <option value="slidev">Slidev / Marp（Markdown・Git管理）</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="rule-checklist" id="gen-rules-list"></div>
+
+            <div class="code-preview-wrap">
+              <div class="code-preview-head">
+                <span>.claude/skills/my-polished-slide-design/SKILL.md</span>
+                <div style="display:flex;gap:6px;">
+                  <button type="button" class="btn btn-secondary btn-xs" id="gen-copy-btn">コピー</button>
+                  <button type="button" class="btn btn-primary btn-xs" id="gen-download-btn">SKILL.md 保存</button>
+                </div>
+              </div>
+              <pre class="code-preview-body" id="gen-code-output"></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SPONSOR BANNER 2: Compact Bottom PR Strip
+         ==================================================================== -->
+    <aside class="sponsor-section" aria-label="スポンサー案内：HisatorNotebook">
+      <div class="container">
+        <div class="sponsor-compact">
+          <div class="sponsor-compact-left">
+            <img
+              class="sponsor-compact-logo"
+              src="./assets/hisator-logo.png"
+              width="48"
+              height="48"
+              alt="HisatorNotebook"
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="sponsor-compact-text">
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:2px;">
+                <span class="sponsor-pr-badge">PR · 広告</span>
+                <span style="font-size:0.75rem;color:var(--ink-muted);">Windows / Android 対応</span>
+              </div>
+              <h3>マップもノートも動画も 3大AI CLI も 1 つに — 「HisatorNotebook」</h3>
+              <p>資料構成のマインドマップ整理から、ChatGPT・Gemini・Claude / AI CLI連携、PDF・PPT直接編集まで1ウィンドウで完結。</p>
+            </div>
+          </div>
+          <a
+            class="btn btn-primary btn-sm"
+            id="ad-bottom-cta"
+            href="https://hisator-notebook.com/"
+            target="_blank"
+            rel="sponsored noopener noreferrer"
+          >
+            hisator-notebook.com を開く ↗
+          </a>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- ======================================================================
+       FOOTER + LIVE VISITOR COUNTER CARD
+       ====================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand-title">AI Slide Lab — 映えるAIスライド比較ラボ</p>
+          <p class="footer-text">
+            主要AIモデルと定番スライド作成Skillsの違いを、同じお題・同じデータで制作した全8デッキ・40枚のライブスライドで体感できる比較リファレンスサイトです。
+          </p>
+          <p class="footer-disclaimer">
+            ※ 収録している40枚のスライドは、各モデル・Skillの設計思想と典型出力パターンを同一ベンチマークお題（架空SaaS「Synapse Flow」）で比較再現したライブデモです。モデル仕様・Skillライセンスは2026年12月時点の情報に基づきます。
+          </p>
+        </div>
+
+        <div class="visitor-card" id="visitor-counter-card" aria-label="来客数カウンター">
+          <div class="visitor-card-head">
+            <span>来客数カウンター</span>
+            <span class="mono" style="font-size:0.7rem;color:var(--accent);">VISITOR STATS</span>
+          </div>
+          <div class="visitor-stats-row">
+            <div class="visitor-stat-box">
+              <span class="visitor-stat-label">累計来客数</span>
+              <span class="visitor-stat-num" id="footer-visitor-count">—</span>
+            </div>
+            <div class="visitor-stat-box">
+              <span class="visitor-stat-label">本日の来客 (JST)</span>
+              <span class="visitor-stat-num" id="footer-today-count">—</span>
+            </div>
+            <div class="visitor-stat-box">
+              <span class="visitor-stat-label">あなたの訪問</span>
+              <span class="visitor-stat-num" id="personal-visit-count">1</span>
+            </div>
+          </div>
+          <div class="visitor-status-line">
+            <span class="live-dot" id="visitor-status-dot" aria-hidden="true"></span>
+            <span id="visitor-status-note">集計データを読み込み中...</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 AI Slide Lab · Published on GitHub Pages</span>
+        <span>
+          関連リンク：
+          <a href="https://hisator-notebook.com/" target="_blank" rel="sponsored noopener noreferrer">HisatorNotebook (PR)</a>
+          ·
+          <a href="https://github.com/PG-Darksan/ai-slide-lab" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       MODAL: DECK DETAIL INSPECTOR
+       ====================================================================== -->
+  <div
+    class="modal-backdrop"
+    id="deck-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-deck-title"
+    aria-hidden="true"
+  >
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <h3 id="modal-deck-title" style="margin:0;font-size:1rem;"></h3>
+          <div id="modal-deck-sub" class="mono" style="font-size:0.72rem;color:var(--ink-muted);margin-top:2px;"></div>
+        </div>
+        <button type="button" class="icon-btn" id="modal-close-btn" aria-label="閉じる">✕</button>
+      </div>
+      <div class="modal-body" id="modal-deck-body"></div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       FULLSCREEN PRESENTER MODE
+       ====================================================================== -->
+  <div class="presenter-overlay" id="presenter-overlay" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="presenter-topbar">
+      <div class="presenter-title" id="presenter-title">Presenter</div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <button type="button" class="btn btn-secondary btn-sm" id="presenter-xray-btn">X-Ray: OFF (X)</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="presenter-prev-btn">← 前へ</button>
+        <span class="mono" id="presenter-page" style="font-size:0.82rem;min-width:48px;text-align:center;">1 / 5</span>
+        <button type="button" class="btn btn-secondary btn-sm" id="presenter-next-btn">次へ →</button>
+        <button type="button" class="btn btn-primary btn-sm" id="presenter-close-btn">終了 (Esc)</button>
+      </div>
+    </div>
+    <div class="presenter-stage-wrap">
+      <div class="presenter-viewport-shell">
+        <div class="slide-viewport" id="presenter-viewport"></div>
+      </div>
+    </div>
+    <div class="presenter-bottombar">
+      <p class="presenter-note" id="presenter-note"></p>
+      <span class="mono" style="font-size:0.72rem;color:#8b867d;">Keys: ← / → / Space / X / Esc</span>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Scripts -->
+  <script src="./js/data-decks-meta.js"></script>
+  <script src="./js/data-slides-1.js"></script>
+  <script src="./js/data-slides-2.js"></script>
+  <script src="./js/data-models-skills.js"></script>
+  <script src="./js/counter.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
