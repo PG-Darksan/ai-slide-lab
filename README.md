@@ -2,7 +2,7 @@
 
 映える資料をAIに作らせるには「どのモデル」と「どのSkills」を使えばよいのかを、**同じお題で作った全8デッキ・40枚の実際のスライド資料**を並べて見比べながら理解できるWebサイトです。
 
-- **公開URL (GitHub Pages):** https://pg-darksan.github.io/ai-slide-lab/
+- **公開URL (GitHub Pages):** https://ai-slide-lab.hisator-notebook.com/
 - **関連ツール (PR):** [HisatorNotebook](https://hisator-notebook.com/)
 
 ## 主な機能
