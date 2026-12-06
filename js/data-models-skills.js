@@ -72,7 +72,7 @@
       story: 98,
       pptx: 88,
       skillEco: "最上位フラッグシップ（高コスト）",
-      bestUse: "大型コンペ・全社戦略発表など1発で妥協ゼロの最高品質を出したい場面",
+      bestUse: "大型コンペ・全社戦略発表など最高品質が必要な場面",
       recommendedDeck: "frontend-slides"
     },
     {
@@ -95,7 +95,7 @@
       license: "AGPL-3.0",
       output: "単一HTML（発表者画面付）",
       deckId: "guizang-editorial",
-      desc: "AIに見た目を任せず「雑誌エディトリアル風」と「スイス・グリッド風（影・角丸・グラデ禁止の22配置）」の厳格な型だけで組ませる2026年最大の話題スキル。日本語では書体指定を足すと最強。",
+      desc: "AIに見た目を任せず「雑誌エディトリアル風」と「スイス・グリッド風（影・角丸・グラデ禁止の22配置）」の厳格な型だけで組ませる、2026年最大の話題スキル。日本語では書体指定を足すとよい",
       cmd: "npx skills add https://github.com/op7418/guizang-ppt-skill --skill guizang-ppt-skill",
       bestFor: "登壇・発表会・社外ピッチ"
     },
@@ -106,7 +106,7 @@
       license: "MIT",
       output: "単一HTML / CSS / SVG",
       deckId: "frontend-slides",
-      desc: "コーディングエージェントのフロントエンド craft を全開にしてWebネイティブの美しいプレゼンを構築。既存の .pptx を美しいWebスライドへ変換する機能も備え、MITライセンスで実務導入しやすい。",
+      desc: "コーディングエージェントのフロントエンド craft を全開にしてWebネイティブのプレゼンを構築。既存の .pptx をWebスライドへ変換する機能も備え、MITライセンスで実務導入しやすい",
       cmd: "npx skills add zarazhangrui/frontend-slides",
       bestFor: "プロダクト発表・キーノート・Web配布"
     },
@@ -117,7 +117,7 @@
       license: "自社ルール",
       output: ".pptx / HTML 形式不問",
       deckId: "consulting-skill",
-      desc: "過去に上司や顧客から差し戻された見た目（見出し左の縦線・1語の色変え・巨大数字カード乱立）を「やめる型 → 代わりの型」の対で10〜100行記述。出力形式を変えずにAIっぽさを根絶できる。",
+      desc: "過去に上司や顧客から差し戻された見た目（見出し左の縦線・1語の色変え・巨大数字カード乱立）を「やめる型 → 代わりの型」の対で10〜100行記述。出力形式を変えずにAIっぽさを排除できる",
       cmd: "mkdir -p .claude/skills/corporate-slides && $EDITOR SKILL.md",
       bestFor: "経営会議・顧客提案・社内定例"
     },
@@ -128,7 +128,7 @@
       license: "公式機能",
       output: ".pptx（ネイティブ編集可）",
       deckId: "gpt-modern",
-      desc: "PowerPointファイルをネイティブ編集可能で生成するベンチマーク基準。単体では既定のカード型に寄るため、会社のテンプレート（スライドマスター）や Claude Design のデザインシステムと併用するのが王道。",
+      desc: "PowerPointファイルをネイティブ編集可能で生成するベンチマーク基準。単体では既定のカード型に寄るため、会社のテンプレート（スライドマスター）や Claude Design のデザインシステムとの併用が王道",
       cmd: "# claude.ai 設定 → 機能「コード実行とファイル作成」ON",
       bestFor: "PowerPoint共同編集・会社テンプレ運用"
     },
@@ -139,7 +139,7 @@
       license: "MIT",
       output: ".pptx（マスター厳密準拠）",
       deckId: "consulting-skill",
-      desc: "渡された既存PowerPointのスライドマスター・プレースホルダー構造を解析して流し込むスキル群。学術発表向けの引用・アクションタイトル強制（academic-pptx-skill）なども人気。",
+      desc: "渡された既存PowerPointのスライドマスター・プレースホルダー構造を解析して流し込むスキル群。学術発表向けの引用・アクションタイトル強制（academic-pptx-skill）なども人気",
       cmd: "npx skills add tristan-mcinnis/pptx-from-layouts-skill",
       bestFor: "厳格な会社テンプレ・学会発表"
     },
@@ -150,7 +150,7 @@
       license: "MIT",
       output: "Markdown → HTML / PDF / PPTX",
       deckId: "slidev-marp",
-      desc: "Markdown 1ファイルから美しいスライドを生成。Git差分レビュー・コードハイライト・Mermaid/SVGアーキテクチャ図が圧倒的に扱いやすく、エンジニア組織の資料作成を自動化できる。",
+      desc: "Markdown 1ファイルからスライドを生成。Git差分レビュー・コードハイライト・Mermaid/SVGアーキテクチャ図が扱いやすく、エンジニア組織の資料作成を自動化できる",
       cmd: "npm init slidev@latest",
       bestFor: "技術カンファレンス・設計レビュー・Git運用"
     }
@@ -182,8 +182,8 @@
           deckId: "consulting-skill",
           altDeckId: "gpt-modern",
           reason:
-            ".pptxでの納品と社内品質の両立には、既存テンプレート＋「やめる型→代わりの型」のカスタムSKILL.mdが最強です。さらに論理構成やネイティブ編集互換を最優先する場合は GPT-6.2 Astra × ChatGPT Slides / ChatGPT for PowerPoint の併用も鉄板です。",
-          step: "まずは下の「SKILL.mdジェネレーター」で自社の禁止ルールを作り、.claude/skills/ または claude.ai の Skills に登録して同じメモで出力を比べてみましょう。"
+            ".pptxでの納品と社内品質の両立には、既存テンプレート＋「やめる型→代わりの型」のカスタムSKILL.mdが最適。さらに論理構成やネイティブ編集互換を最優先する場合は、GPT-6.2 Astra × ChatGPT Slides / ChatGPT for PowerPoint の併用も定番",
+          step: "まずは下の「SKILL.mdジェネレーター」で自社の禁止ルールを作り、.claude/skills/ または claude.ai の Skills に登録して、同じメモで出力を比較"
         };
       }
       return {
@@ -191,8 +191,8 @@
         deckId: "gpt-modern",
         altDeckId: "consulting-skill",
         reason:
-          "Web環境のみで編集しやすいPowerPoint（.pptx）を素早く作るなら、GPT-6.2 Astraの論理構成力とネイティブ図形出力の安定性が光ります。見本の .pptx ファイルを1つ添付してマスター準拠を指示すると一気に質が上がります。",
-        step: "ChatGPT Slides または PowerPoint アドインを開き、「まず8枚分の1文タイトル構成だけ出して」と2段階で進めるのがコツです。"
+          "Web環境のみで編集しやすいPowerPoint（.pptx）を素早く作るなら、GPT-6.2 Astraの論理構成力とネイティブ図形出力の安定性が強み。見本の .pptx ファイルを1つ添付してマスター準拠を指示すると質が上がる",
+        step: "ChatGPT Slides または PowerPoint アドインを開き、「まず8枚分の1文タイトル構成だけ出して」と2段階で進める"
       };
     }
 
@@ -202,8 +202,8 @@
         deckId: "gemini-infographic",
         altDeckId: "consulting-skill",
         reason:
-          "大量のPDF・議事録・調査データから出典付きで図解スライドを起こし、Google Slidesへワンクリック書き出しできるGoogleエコシステムが最も効率的です。1スライド1図解の指示を添えると見違えます。",
-        step: "Geminiアプリのツールから「Canvas」を選び、ソース資料を添付して生成 → 「Googleスライドにエクスポート」で仕上げます。"
+          "大量のPDF・議事録・調査データから出典付きで図解スライドを起こし、Google Slidesへワンクリック書き出しできるGoogleエコシステムが最も効率的。1スライド1図解の指示を添えると質が上がる",
+        step: "Geminiアプリのツールから「Canvas」を選び、ソース資料を添付して生成 → 「Googleスライドにエクスポート」で仕上げる"
       };
     }
 
@@ -215,8 +215,8 @@
         deckId: env === "cli" ? "slidev-marp" : "frontend-slides",
         altDeckId: "guizang-swiss",
         reason:
-          "コード・アーキテクチャ図・数値トレースを美しく扱い、Gitで差分レビューできる Slidev / Marp が開発現場では圧倒的に快適です。ビジュアルのインパクトを強めたい登壇ならスイス・グリッド風や frontend-slides も好相性です。",
-        step: "npm init slidev@latest でリポジトリを作り、AIに slides.md とインラインSVG構成図を書かせて `slidev export` でPDF化します。"
+          "コード・アーキテクチャ図・数値トレースを扱い、Gitで差分レビューできる Slidev / Marp が開発現場では最も快適。ビジュアルのインパクトを強めたい登壇ならスイス・グリッド風や frontend-slides も好相性",
+        step: "npm init slidev@latest でリポジトリを作り、AIに slides.md とインラインSVG構成図を書かせて `slidev export` でPDF化する"
       };
     }
 
@@ -226,8 +226,8 @@
         deckId: "consulting-skill",
         altDeckId: "guizang-swiss",
         reason:
-          "経営会議では装飾の派手さより「1文結論のアクションタイトル・2色規律・ウォーターフォールやガント表による論証」が評価されます。禁止ルールSKILL.mdを入れるだけで差し戻しが激減します。",
-        step: "下のジェネレーターで禁止ルールSKILL.mdを生成し、Claude Code または claude.ai の Skills にアップロードして実行しましょう。"
+          "経営会議では装飾の派手さより「1文結論のアクションタイトル・2色規律・ウォーターフォールやガント表による論証」が評価される。禁止ルールSKILL.mdを入れるだけで差し戻しが激減する",
+        step: "下のジェネレーターで禁止ルールSKILL.mdを生成し、Claude Code または claude.ai の Skills にアップロードして実行"
       };
     }
 
@@ -238,16 +238,16 @@
           deckId: "guizang-editorial",
           altDeckId: "frontend-slides",
           reason:
-            "登壇・社外発表で圧倒的な「映え」を狙うなら、余白と明朝体で語る guizang-ppt-skill（雑誌風）、厳格な幾何学美のスイス風、商用MITでキーノート品質の frontend-slides が2026年末の3大巨頭です。",
-          step: "ターミナルで `npx skills add zarazhangrui/frontend-slides` または `npx skills add https://github.com/op7418/guizang-ppt-skill --skill guizang-ppt-skill` を実行し、日本語書体指定を添えて依頼しましょう。"
+            "登壇・社外発表で「映え」を狙うなら、余白と明朝体で語る guizang-ppt-skill（雑誌風）、厳格な幾何学美のスイス風、商用MITでキーノート品質の frontend-slides が2026年末の3大巨頭",
+          step: "ターミナルで `npx skills add zarazhangrui/frontend-slides` または `npx skills add https://github.com/op7418/guizang-ppt-skill --skill guizang-ppt-skill` を実行し、日本語書体指定を添えて依頼"
         }
       : {
           combo: "Claude Opus 5.5（Webチャット）× カスタムデザイン SKILL.md（HTML出力）",
           deckId: "guizang-editorial",
           altDeckId: "guizang-swiss",
           reason:
-            "CLIがなくても、claude.ai（Free含む全プラン）のファイル作成＆カスタムスキル機能を使えば、1ファイルのHTMLスライドを高品位に生成できます。雑誌風の余白・配色・禁止ルールをSKILL.mdで指定するのが近道です。",
-          step: "下のSKILL.mdジェネレーターで「雑誌エディトリアル」または「スイス・グリッド」を選び、ダウンロードしたSKILL.mdをZIP化してclaude.aiへアップロードしてください。"
+            "CLIがなくても、claude.ai（Free含む全プラン）のファイル作成＆カスタムスキル機能を使えば、1ファイルのHTMLスライドを高品位に生成できる。雑誌風の余白・配色・禁止ルールをSKILL.mdで指定するのが近道",
+          step: "下のSKILL.mdジェネレーターで「雑誌エディトリアル」または「スイス・グリッド」を選び、ダウンロードしたSKILL.mdをZIP化してclaude.aiへアップロード"
         };
   }
 

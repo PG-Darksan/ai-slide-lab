@@ -420,7 +420,7 @@
         `<strong>比較サマリー：</strong>` +
         `「${escapeHtml(rightDeck.shortName)}」は「${escapeHtml(leftDeck.shortName)}」に対し、` +
         `デザイン映え <strong>${dSign}</strong>・PPTX編集性 <strong>${eSign}</strong>。` +
-        `X-Ray診断をONにすると、両スライド上の具体的な設計差をピン解説で確認できます。`;
+        `X-Ray診断をONにすると、両スライドの設計差をピン解説で確認できる`;
     }
   }
 
