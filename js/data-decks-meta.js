@@ -431,7 +431,7 @@
       name: "Gemini 4 Argon / NotebookLM × インフォグラフィック図解",
       shortName: "07. Gemini 4 / NotebookLM 図解風",
       model: "Gemini 4 Argon / NotebookLM",
-      skill: "Gemini Canvas / NotebookLM Slide Studio",
+      skill: "Gemini Canvas / NotebookLM スライド資料",
       format: "Google Slides / ビジュアルPDF",
       categories: ["visual", "business"],
       badgeText: "図解力・ソース要約最強",

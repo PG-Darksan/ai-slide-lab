@@ -46,7 +46,7 @@
       recommendedDeck: "gemini-infographic"
     },
     {
-      name: "NotebookLM (Slide Studio)",
+      name: "NotebookLM（スライド資料）",
       vendor: "Google",
       visual: 92,
       story: 88,
