@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ai-slide-lab.hisator-notebook.com/sitemap.xml
